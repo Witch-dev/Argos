@@ -141,7 +141,9 @@ Unit test: each rule hit by a crafted year, and the order respected.
   - **Night** (`#1b1a17`, the Dark page) with cream text and the light green (`#86bba3`) for numbers,
   - **Sepia** (`#f1e4c8`) with ink text.
   
-  The only decoration is the shelf the covers stand on, plus at most one simple shape per background (a thin border, or a large faint year number behind the content). The exact shades, the shape and the order are settled in the mockup round (Phase 2). No photos, gradients or textures.
+  The only decoration is the shelf the covers stand on, plus at most one simple shape per background (a thin border, or a large faint year number behind the content). No photos, gradients or textures.
+
+  **Picked in the mockup round (2026-11-29):** the four shades above as they are (a deeper forest `#264f42` and a warmer sepia `#ecd9b4` were the alternatives); **the shape is the large faint year** in a solid shade one step from the background (cream `#ede5d2`, forest `#356a58`, night `#26241f`, sepia `#e7d6b2`); **the order alternates light and dark: Cream, Forest, Sepia, Night**, repeating, so each tap feels like turning a page. Per background: secondary text cream `#6b665e`, forest `#cfe0d5`, night `#a9a294`, sepia `#6a5e4b`; numbers cream `#2e5e4e`, forest cream, night `#86bba3`, sepia `#2c5644`; stars cream `#a87a22`, forest `#e8c46e`, night `#d6a84e`, sepia `#94691c`; shelf light/dark cream `#e6d9c2`/`#d8c8ad`, forest and sepia `#d9c49d`/`#c7ae84`, night `#5a4e3d`/`#43392c`. All AA (text ≥ 5:1, stars ≥ 3.4:1). Summary card: the books count on its own line, pages and hours side by side under it (three equal columns didn't fit "9.812").
 - New `web/src/shareCards/yearCard.ts` with one drawing per slide kind, all on the same frame: the year background, the heading "2026 in books" in Literata, the slide's content, the footer. Reuses `drawCover`, `drawShelf`, `wrapText`, `drawStars`, `drawFooter`, not `drawPhoto` or `drawPaperPanel`.
 - **Picking a background:** a slide's image starts with that slide's colour; the share sheet lets the reader switch to any of the four (instead of the photo picker). The last choice is remembered in `localStorage`.
 - **Summary card:** the year, books / pages / hours, the reader type, up to 5 covers on a shelf, the footer. This is the one we promote.
@@ -198,28 +200,28 @@ Timeline (updated 2026-11-27): Phase 0 live by about **December 1** (heads-up ou
 - [ ] Deploy, check the Resend limit, the user presses "Send heads-up".
 
 ### Phase 1 — Backend · *size S–M* · Opus high (privacy rule)
-- [ ] `FinishedLogRow` gains `ReadingVisibility` and `HasReview` (and the club flag if cheap), projected in `GetFinishedRowsAsync`.
-- [ ] The unfinished-books query and rule (§3.1, "Pages from unfinished books"); tests: started in the year, started before with and without a history point, DNF, audio, chapters, private, never below 0 or above the length.
-- [ ] `YearInBooksCalculator` with every field of §3.1 and the reader type of §3.2; unit tests per field and per rule, plus the private-book tests.
-- [ ] `GET /api/stats/year-in-books?year=` in `StatsController` → service → calculator; validation and rate limit as the other stats endpoints; integration test (own logs only, another reader's private and public books never included).
-- [ ] The endpoint answers 404 before `OpensOn` except for the admin; test both sides of the date.
-- [ ] `reviewer`; `argos-security` (privacy rule on private books).
+- [x] `FinishedLogRow` gains `ReadingVisibility` and `HasReview` (and the club flag if cheap), projected in `GetFinishedRowsAsync`. *(Club flag dropped, §6.)*
+- [x] The unfinished-books query and rule (§3.1, "Pages from unfinished books"); tests: started in the year, started before with and without a history point, DNF, audio, chapters, private, never below 0 or above the length.
+- [x] `YearInBooksCalculator` with every field of §3.1 and the reader type of §3.2; unit tests per field and per rule, plus the private-book tests.
+- [x] `GET /api/stats/year-in-books?year=` in `StatsController` → service → calculator; validation and rate limit as the other stats endpoints; integration test (own logs only, another reader's private and public books never included).
+- [x] The endpoint answers 404 before `OpensOn` except for the admin; test both sides of the date.
+- [x] `reviewer`; `argos-security` (privacy rule on private books).
 
 ### Phase 2 — Frontend: the slides · *size M*
-- [ ] Copy round: slide texts and the nine reader types, Spanish and English first, then de / fr / pt-BR. User approves.
-- [ ] Mockup round (on the design canvas): the four year backgrounds on 3–4 slides and the summary card, with the shade, shape and order options of §3.4. User picks before any markup.
-- [ ] Types, API call, React Query hook.
-- [ ] `YearInBooksPage` with the slides of §3.3, navigation, progress row, short version, 0-books page, loading and error states; route `/year-in-books/:year`.
-- [ ] Tests: slides skipped when data is missing; keyboard navigation; private count line.
-- [ ] `web-design` plan and screenshot critique round (`design-reviewer`).
-- [ ] `reviewer`.
+- [x] Copy round: slide texts and the nine reader types, Spanish and English first, then de / fr / pt-BR. User approves. *(§7, approved 2026-11-29; de / fr / pt-BR written with the page.)*
+- [x] Mockup round (on the design canvas): the four year backgrounds on 3–4 slides and the summary card, with the shade, shape and order options of §3.4. User picks before any markup. *(Canvas https://claude.ai/artifact/7nRsWADd7KuBLpuSPD2sfM; picked 2026-11-29, see §3.4.)*
+- [x] Types, API call, React Query hook.
+- [x] `YearInBooksPage` with the slides of §3.3, navigation, progress row, short version, 0-books page, loading and error states; route `/year-in-books/:year`.
+- [x] Tests: slides skipped when data is missing; keyboard navigation; private count line.
+- [x] `web-design` plan and screenshot critique round (`design-reviewer`).
+- [x] `reviewer`.
 
 ### Phase 3 — Share images and entry points · *size M*
-- [ ] `yearCard.ts`: one card per slide kind and the summary card; unit tests (no private titles, long names wrap).
-- [ ] "Share this" on every slide through `ShareCardSheet`, with the four year backgrounds in place of the photo picker.
-- [ ] Books home card switches to "ready" on the opening date (until Jan 31), the sidebar item (same dates), the stats page link, the "ready" notification's text and link.
-- [ ] Translations in all five locales.
-- [ ] Screenshot critique round of the cards; `reviewer`.
+- [x] `yearCard.ts`: one card per slide kind and the summary card; unit tests (no private titles, long names wrap).
+- [x] "Share this" on every slide through `ShareCardSheet`, with the four year backgrounds in place of the photo picker.
+- [x] Books home card switches to "ready" on the opening date (until Jan 31), the sidebar item (same dates), the stats page link, the "ready" notification's text and link. *(The notification's text and link were already built in Phase 0.)*
+- [x] Translations in all five locales. *(New copy, still to be checked by the user: §6 Phase 3.)*
+- [x] Screenshot critique round of the cards; `reviewer`. *(Two rounds; ship.)*
 
 ### Verification
 - [ ] **The user checks every phase locally before it's pushed** (decided 2026-11-27): the opening date set in the future (heads-up card, "coming soon", the notification) and in the past (the slides and images); the heads-up email read in Mailpit in Spanish and English, with its off link clicked; seeded readers with 0, 2 and 30 books (some private).
@@ -242,3 +244,138 @@ Timeline (updated 2026-11-27): Phase 0 live by about **December 1** (heads-up ou
 - **Off link:** `/email-off#kind=news&token=…`, Data Protection purpose `NewsEmailsOff`, 90 days, at most 1000 characters; a club token doesn't work on it.
 - **Reviews:** `reviewer` (no blockers; fixed the 14-day "ready" window and per-reader card dismissal) and `argos-security` (fixed: room kept for sign-ups, token length cap). Design critique: shorter card on a phone, section spacing, page heading at display size.
 - **Local dev:** the dev database has 650+ readers, so a heads-up press there reaches all of them (Mailpit only).
+
+### Phase 1 (2026-11-27)
+
+- **Where:** `GET /api/stats/year-in-books?year=` (`StatsController` → `StatsService.GetYearInBooksAsync` → static `YearInBooksCalculator`). No year: the recap's year (`OpensOn`'s). Bad year: the usual 400. Not open: 404 with no body. No new table or migration.
+- **Who sees which year** (`YearInBooksCalendar.IsYearOpen`): from the opening day, its year and every earlier one; never a later year (it waits for its own date). Before the opening day nothing, **not even 2025** (argos-security: otherwise `?year=2025` was a way in before December 9). From the second recap on (`OpensOn` set to 2027-12-09), the earlier years stay open while 2027's waits: `FirstYear = 2026` in the calendar marks the first one. The admin sees any year at any time.
+- **Ratings and moods also follow the review's own setting** (argos-security): a reading that's public with an "only me" review is named (title, cover), but its rating and moods are left out of everything: favourites, the average, the cover order, top moods, and the `rating` on its book. Same rule as the rest of the site (the narrower of the two settings). `FinishedLogRow` carries it as `ReviewAudience`; both visibilities default to Private, so a row built without them is hidden.
+- **Reader type never says anything about a private book:** every rule about what the books were (length, author, age, genres, format: `deepDiver`, `loyal`, `timeTraveller`, `explorer`, `listener`) reads only named books and needs 3 of them; `marathon`, `rereader` and `steady` are about counts the totals already show. (Changed from the §3.2 table, where `deepDiver` and `listener` read all books.) *To check in the copy round:* `explorer` needs only 6 genres among the named books, and a book usually has 2 or 3, so it may come up often; raise the bar there if it does.
+- **Pages from unfinished books** (`GetProgressInYearRowsAsync`): Reading and DNF logs whose last move is in or after the year, plus **Read logs finished after the year** (added: a book half read in 2026 and finished in January keeps its 2026 pages in a recap opened then, since the recap is shown until January 31). When the last move is after the year, the end point is the latest history point before 1 January of the next year, else the current page. History points are stamped with the start of their hour, so a page reached in the first hour of the year can count as the year before's (a few pages, accepted).
+- **Club books dropped:** a log has no link to a club round, so it would be a guess from memberships.
+- **Response details beyond the §3.1 table:** each book has `authors`, `rating` and `finishedAt` (null for year-only); covers carry `title` for alt text; `goal` is the stats page's full goal object; `topAuthors` items are `{name, books, openLibraryId}` as on the stats page. All from named books.
+- **Tests:** `YearInBooksCalculatorTests` (every field, every reader type and their order, unfinished pages, the private-book and "only me" review tests), `YearInBooksCalendarTests`, `YearInBooksTests` (real Postgres: private and unfinished books, history for pages, minutes and chapters, another reader's books, both sides of the date, admin).
+- **Reviews:** `reviewer` (no blockers; added the audio and chapter history cases and two comments) and `argos-security` (fixed: the review's own setting for ratings and moods, earlier years before the first opening, reader types from named books only).
+
+### Phase 2 (2026-11-29)
+
+- **Copy and mockup:** §7 approved; picks in §3.4 (canvas https://claude.ai/artifact/7nRsWADd7KuBLpuSPD2sfM). `explorer` raised to 8 genres among at least 5 named books (`YearInBooksCalculator`, test updated).
+- **Where:** `pages/YearInBooksPage.tsx` asks `GET /stats/year-in-books` (`getYearInBooks`, key `journal.yearInBooks(year)`, under `logs` so a log change refreshes it). A 404 is "not open yet": no retry, and the Phase 0 coming-soon card shows (the stats summary is only asked for then). 0 books: the "fills up as you finish books" card with Find a book. `components/YearInBooksSlides.tsx` draws the slides; `lib/yearInBooksSlides.ts` decides which ones show (`buildYearSlides`), the goal state and the reader-type numbers.
+- **Backgrounds:** `--year-<bg>-*` tokens in `index.css` `:root` (same in every theme). Each slide's class points the role tokens (`--bg`, `--text`, `--text-muted`, `--accent`, `--gold`, `--sunken`, `--shelf-light/dark`) at them, so the shared `Shelf`, `BookCover`, `StarRating` and `GoalBar` take the slide's colours with no changes. Two size tokens for the slides only: `--font-size-year-number` (4.5rem) and `--font-size-year-mark` (10.5rem, the faint year). The background follows the slide's position (Cream, Forest, Sepia, Night, repeating), not its kind, so a skipped slide never puts two of the same side by side.
+- **Navigation:** tap (left third back, the rest forward; taps on links and buttons are theirs), swipe (48px), ←/→ anywhere on the page (not while a dialog is open, not in a field), Back/Next buttons (disabled at the ends). A polite live region reads "Part n of total". Close goes back in history, or to `/stats?year=` on a direct load. No auto-advance.
+- **Layout:** a centred 9:16 frame (at most 30rem wide, fitting under the header) on wide screens; `position: fixed` over the whole screen at 640px and below. Long content scrolls inside the slide. One entrance per slide (fade up, `--duration-panel`); covers arrive on the opening and short-version shelves (`Shelf arriving`). Reduced motion: none.
+- **Rules from the copy round, in code:** fewer books than last year shows no comparison; the oldest book needs to be 25+ years old (`showsOldest`); first/last skipped when it's one book; "N of them just for you" on the count slide only (Phase 3 keeps it off the image); covers on slides aren't links (a tap turns the page), author names are.
+- **Short version (1–2 books):** opening, count, the named books (with their finish date when it's the first or last book), summary. Both private: no books slide.
+- **Browser check (seeded readers 0 / 2 / 15 books, 2 private, opening date moved back on the side API):** every check passed at 375 and 1280; no private title anywhere in the page; slide colours don't follow the site theme. A narrow *desktop* window shows the page scrollbar beside the fixed frame (phones don't).
+- **Design critique (`design-reviewer`, two rounds):** the faint year moved down into the band behind the controls and shrank to 7.5rem (it ran under notes and links); night muted text lifted to `#bdb6a8`; slide headings are the light serif lead (the first item or number carries the size); **at most 3 covers on a slide's shelf** (5 clipped titles and star rows on a phone; favourites shows its top 3, the Phase 3 image can still show 5), centred, titles 2 lines (new optional `titleLines` on `Shelf`), star rows aligned at the bottom of the caption and a step smaller; stand-out and first/last labels quiet; "Goal reached" no longer repeats the numbers under it.
+- **`reviewer`:** no blockers. Fixed: `listener` could say "0 hours" (audiobooks without a length: a line without the number, `listenerNoTime`); a swipe starting on an author link opened it (the click that ends a swipe is swallowed); "Part n of N" was announced twice; the coming-soon error had no retry.
+- **Swipes on phones** needed `touch-action: pan-y` on the slide: without it the browser takes a sideways drag as a pan and cancels the pointer (found by `browser-check` with touch emulation).
+
+### Phase 3 (2026-11-30)
+
+- **Where:** `shareCards/yearCardData.ts` (`yearCardContent`: the words and books of one slide kind's image, from the recap alone) and `shareCards/yearCard.ts` (`YEAR_PALETTES`, a canvas-free `layoutYearCard` the tests check, `drawYearCard`). The wording rules the slides and images share moved to `lib/yearInBooksSlides.ts` (`yearGoalLines`, `readerTypeLines`, `monthName`, `listeningTime`, `finishedLine`, `publishedYear`), so a slide and its image never say different things. `draw.ts`'s `drawShelf`, `drawStars` and `drawFooter` take optional colours (defaults unchanged for the other cards).
+- **What's left off an image:** the "N of them just for you" line (§7.2, approved) and the summary's rereads and reviews. The opening card has no "2026 in books" label (its title says it); the summary's label is large, as in the mockup.
+- **Covers on the images:** up to 5 on the opening and summary shelves (no titles under them); **3 favourites**, like the slide (with 5, the star rows under the narrow covers ran into one line, design critique); stand-out, first/last and the short version's books with titles. Each cover stands in its own column with its caption under it, and labels, titles and details sit in shared rows so they line up.
+- **Instagram's covered strips:** the year cards keep their label (y 200) and footer (y 1640) out of the top and bottom ~200px that Stories cover. The other share cards keep the shared footer line at 1724; whether to move theirs too is open (check on a real phone in Verification).
+- **Colours:** `YEAR_PALETTES` repeats the `--year-*` tokens (a posted picture can't follow a theme); a test reads `index.css` and fails if they differ. The night shelf was lightened (`#6b5d48` / `#524634`, slides too): it nearly vanished on the card.
+- **The share sheet:** `ShareCardSheet` is generic over its backgrounds; `colours` swaps the photo thumbnails for swatches (the colour with "Aa" in its text colour). A slide's image starts on the slide's colour; a colour picked for a kind of slide is kept for that kind (`argos_yearCardBackground_<kind>`), which is how "starts with the slide's colour" and "the last choice is remembered" (§3.4) fit together. File name `winged-words-2026-in-books.png`.
+- **Entry points:** `GET /api/stats/summary`'s `yearInBooks` gains `booksRead` (finished books in the recap's year, private ones too; 0 until it opens), so the "ready" card and the sidebar know a reader has something to show. Books home: the heads-up card becomes "Your 2026 in books is ready" with three covers from the recap (the recap page then opens from the same cache), its own dismiss key. Sidebar: "2026 in books" before What's new, in both sections; the summary is only asked for from November to January. Stats page: "See your 2026 in books" under the year picker for a year with books whose recap is open (`isRecapYearOpen` mirrors `YearInBooksCalendar.IsYearOpen`). The season ends by the browser's own date (January 31), a few hours off Chile at most.
+- **New copy (to check, English and Spanish):** "Share this" / "Compartir", "Share your year" / "Comparte tu año", backgrounds Cream / Forest / Sepia / Night (Crema / Bosque / Sepia / Noche), the images' footer "Follow my reading on" / "Sigue mis lecturas en", "Your 2026 in books is ready" / "Tu 2026 en libros está listo" (as the notification), "See your year" / "Ver tu año", "See your 2026 in books" / "Ver tu 2026 en libros", sidebar "2026 in books" / "2026 en libros".
+- **Tests:** `yearCard.test.ts` (colours equal the tokens, no hidden count on any card and only the recap's named books, the summary's blocks, three favourites, captions in columns, long names wrap with "…", every card fits above the footer), slides (share starts on the slide's colour, kept per kind, "Share your year"), Books home card (ready in season with three covers, not after January or with no book), stats page link, sidebar item; backend summary `booksRead` in `YearInBooksTests`.
+- **Browser check (seeded readers 0 / 2 / 18 books, 2 private; opening date moved back, browser clock set to December 15):** every card saved at 1080×1920; each slide's sheet starts on its own colour; no private title anywhere; the ready card, sidebar item and stats link show for the 18-book reader and not for the empty one, and no link on a year without books.
+- **Design critique (`design-reviewer`, two rounds, ship):** round 1 fixes are above (captions, favourites, night shelf, summary placement, safe strips, larger top genre, share pill on one line at 375, two-line titles on the ready card). Not changed: the shared footer's size (the same on every card), the faint year's shades (picked in the mockup round), the summary's pages figure (it includes unfinished books, as the count card says).
+- **`reviewer`:** no blockers. Done: a comment that the season's end is the browser's date; the sidebar also asks in November in case the opening date moves. Noted: the frontend privacy test can only show the hidden count never reaches an image, because the recap never carries a private book (the Phase 1 backend tests enforce that).
+
+## 7. Copy (Phase 2 copy round)
+
+*Approved by the user 2026-11-29, with the five calls marked "Approved" below. English and Spanish first; de / fr / pt-BR are translated from these.* Keys go in `stats.json` under `yearInBooks` (next to `soon`). Plural forms (`_one` / `_other`, Spanish also `_many`) are shown once, as the plural. Numbers, months and dates are formatted by the page (Intl), so `{{pages}}` arrives as "12,480" / "12.480". Existing keys are reused where the wording is the same (marked *existing*).
+
+Rules the copy follows: the reader's own achievements only, never what's missing; no comparison with other readers; no "so far"; a book is "read" or "finished", never "logged"; Spanish with *tú*, neutral Latin American, no gendered words about the reader (`Este año fuiste…` is followed by names that work for anyone). The two lead lines ("This year you finished", "This year you were") are the first half of a sentence the big number or name finishes, set in the same serif one size down, not an eyebrow label (DESIGN.md bans those); no middle-dot strings.
+
+### 7.1 Around the slides
+
+| Key | English | Spanish | Notes |
+|---|---|---|---|
+| `next` / `back` | Next / Back | Siguiente / Anterior | Buttons, always reachable |
+| `close` | Close | Cerrar | *existing* `common.close` |
+| `progress` | Part {{n}} of {{total}} | Parte {{n}} de {{total}} | Progress row's label for screen readers ("part", as in the coming-soon text) |
+| `tapHint` | Tap to continue | Toca para seguir | First slide, touch screens only |
+| `share` | Share this | Compartir | On every slide; the summary's says `shareYear` |
+| `shareYear` | Share your year | Comparte tu año | |
+| `loading` | Getting your year ready… | Preparando tu año… | Under the shelf of blank books |
+| `loadFailed` | Your {{year}} in books couldn't be loaded. | No se pudo cargar tu {{year}} en libros. | With `common.tryAgain` |
+| `empty.title` | Your {{year}} in books will fill up as you finish books | Tu {{year}} en libros se irá llenando a medida que termines libros | 0 books |
+| `empty.text` | Mark a book as read and it will show up here. | Marca un libro como leído y aparecerá aquí. | Same words as the stats page's empty year |
+| `empty.find` | Find a book | Buscar un libro | *existing* `soon.find` |
+
+### 7.2 The slides
+
+| # | Key | English | Spanish | Notes |
+|---|---|---|---|---|
+| 1 | `opening.title` | Your {{year}} in books | Tu {{year}} en libros | Over the covers on the shelf |
+| 1 | `opening.text` | A year of reading, page by page. | Un año de lectura, página a página. | |
+| 2 | `count.lead` | This year you finished | Este año terminaste | Small line above the big number |
+| 2 | `count.books` | {{count}} books | {{count}} libros | The big number; "1 book" / "1 libro" |
+| 2 | `count.pages` | {{pages}} pages read | {{pages}} páginas leídas | Left out at 0 |
+| 2 | `count.hours` | {{hours}} hours listened | {{hours}} horas escuchadas | Under 1 hour: `count.minutes` "{{minutes}} minutes listened" / "{{minutes}} minutos escuchados" |
+| 2 | `count.more` | {{count}} more than in {{year}} | {{count}} más que en {{year}} | `count` = the difference |
+| 2 | `count.same` | The same as in {{year}} | Igual que en {{year}} | |
+| 2 | — | *(no line)* | *(no line)* | **Fewer books than last year: the comparison isn't shown** (kind, §2.2.12). *Approved.* |
+| 2 | `count.unfinishedPages` | Including {{pages}} pages from books you're still reading or set aside | Incluye {{pages}} páginas de libros que sigues leyendo o dejaste a un lado | "Set aside" covers DNF without saying "abandoned" |
+| 2 | `count.unfinishedTime` | Including {{time}} from audiobooks you're still listening to or set aside | Incluye {{time}} de audiolibros que sigues escuchando o dejaste a un lado | `time` = "3 hours" / "40 minutes" |
+| 2 | `count.hidden` | {{count}} of them just for you | {{count}} de ellos, solo para ti | `hiddenCount`; they're already in the total, so not "plus". **On the slide only, not on the image** (a follower doesn't need to know you keep private books). *Approved.* |
+| 3 | `goal.heading` | Your {{year}} goal | Tu meta de {{year}} | Then the existing `goal.progressBooks` / `progressPages` ("12 of 20 books") and the bar |
+| 3 | `goal.met` | Goal reached | Meta cumplida | Shown big when met |
+| 3 | `goal.metText` | You set out to read {{target}} books and you did. | Te propusiste {{target}} libros y lo lograste. | Met exactly. Pages: "…{{target}} pages…" / "…{{target}} páginas…" |
+| 3 | `goal.overText` | You set out to read {{target}} and finished {{done}}: {{extra}} more than planned. | Te propusiste {{target}} y terminaste {{done}}: {{extra}} más de lo previsto. | Pages version says "read {{done}} pages" / "leíste {{done}} páginas" |
+| 3 | `goal.openText` | {{percent}} of the way there, and December's still yours. | Llevas el {{percent}} del camino, y diciembre todavía es tuyo. | Not met, year not over (opened in December) |
+| 3 | `goal.missedText` | You got {{percent}} of the way. | Llegaste al {{percent}} de tu meta. | Not met, year over (opened in January). Plain, no "only" |
+| 4 | `months.heading` | Month by month | Mes a mes | *existing* `monthByMonth` |
+| 4 | `months.busiest` | {{month}} was your month: {{count}} books | {{month}} fue tu mes: {{count}} libros | Spanish month capitalised at the start ("Marzo") |
+| 4 | `months.bar` | {{month}}: {{count}} books | {{month}}: {{count}} libros | Each bar's label for screen readers |
+| 5 | `authors.heading` | Who you read most | A quién más leíste | Avoids "autores" (gendered) |
+| 5 | `authors.books` | {{count}} books | {{count}} libros | Under each name; the name links to the author page |
+| 6 | `genres.heading` | What you read most | Lo que más leíste | Genre names: the existing genre keys |
+| 6 | `moods.heading` | And how it felt | Y cómo se sintió | Mood names: the existing mood keys |
+| 7 | `standOut.heading` | Books that stand out | Libros que destacan | *existing* `extremes` |
+| 7 | `standOut.longest` | The longest | El más largo | Label over the cover; under it the existing `pages` ("832 pages" / "832 páginas") |
+| 7 | `standOut.shortest` | The shortest | El más corto | Same |
+| 7 | `standOut.fastest` | The fastest | El más rápido | Under it `standOut.days` "Read in {{days}} days" / "Leído en {{days}} días"; 0 or 1 day: "Read in a single day" / "Leído en un solo día" |
+| 8 | `oldest.heading` | You travelled back to {{year}} | Viajaste hasta {{year}} | Year before 1: "{{year}} BC" / "{{year}} a. C." |
+| 8 | `oldest.text` | {{title}} by {{author}} first came out in {{year}}. | {{title}}, de {{author}}, se publicó por primera vez en {{year}}. | No author: "{{title}} first came out in {{year}}." / "{{title}} se publicó por primera vez en {{year}}." |
+| 8 | — | | | **Skipped when the oldest book is under 25 years old** ("You travelled back to 2019" falls flat). *Approved.* |
+| 9 | `favourites.heading` | The ones you loved most | Los que más te gustaron | Up to 5 covers with stars |
+| 9 | `favourites.average` | Average rating: {{rating}} | Valoración media: {{rating}} | Left out when `averageRating` is null |
+| 10 | `firstLast.heading` | From first to latest | Del primero al último | Skipped with fewer than 2 dated books |
+| 10 | `firstLast.first` | You opened the year with | Abriste el año con | |
+| 10 | `firstLast.last` | And most recently | Y el más reciente | Not "you closed the year with": the year may not be over |
+| 10 | `firstLast.date` | Finished {{date}} | Terminado el {{date}} | Same wording as the stats page's book list |
+| 11 | `type.lead` | This year you were | Este año fuiste | Then the type's name, big, and its line (§7.3) |
+| 12 | `summary.title` | Your {{year}} in books | Tu {{year}} en libros | Tiles: the existing `tiles.booksRead`, `pagesRead`, `hoursListened` |
+| 12 | `summary.rereads` | {{count}} rereads | {{count}} relecturas | Slide only, small; left out at 0 |
+| 12 | `summary.reviews` | {{count}} reviews written | {{count}} reseñas escritas | Slide only, small; left out at 0 |
+| 12 | `summary.seeStats` | See all your stats | Ver todas tus estadísticas | *existing* `goal.seeStats` |
+| 12 | `summary.again` | Start again | Volver a empezar | Back to slide 1 |
+| S | `short.heading` | Your book of {{year}} / Your books of {{year}} | Tu libro de {{year}} / Tus libros de {{year}} | Short version (1–2 books), in place of slides 3–11; each book with its finish date |
+
+Also on the summary slide (and the summary image): the reader type as one line, `type.lead` + name ("This year you were an Explorer" / "Este año fuiste trotamundos").
+
+### 7.3 The nine reader types
+
+Shown as "This year you were" / "Este año fuiste", then the name, then the line. English names carry their own article so the lead reads as a sentence; the Spanish names work for anyone without an article (*imparable*, *fan*, *trotamundos* and *constante* are the same for everyone).
+
+| Key | English name | English line | Spanish name | Spanish line |
+|---|---|---|---|---|
+| `marathon` | Unstoppable | {{count}} books in one year, one after another. You're in it for the long run. | Imparable | {{count}} libros en un año, uno detrás de otro. Lo tuyo es la distancia larga. |
+| `deepDiver` | a Deep Diver | Long books don't scare you. You took your time and went deep. | Fondista | Los libros largos no te asustan. Te tomaste tu tiempo y fuiste a fondo. |
+| `loyal` | a Loyal Fan | You kept coming back to {{author}}: {{count}} of your books. | Fan incondicional | Volviste a {{author}} una y otra vez: {{count}} de tus libros. |
+| `timeTraveller` | a Time Traveller | Many of your books were written before 1950. You read across the centuries. | Alma antigua | Muchos de tus libros se escribieron antes de 1950. Leíste a través de los siglos. |
+| `explorer` | an Explorer | You went from genre to genre, never staying in one place for long. | Trotamundos | Fuiste de género en género, sin quedarte mucho tiempo en ninguno. |
+| `listener` | All Ears | Many of your books came in through your ears: {{hours}} hours of listening. | Todo oídos | Muchos de tus libros entraron por los oídos: {{hours}} horas escuchando. |
+| `rereader` | a Rereader | {{count}} of your reads were rereads. Some books are worth going back to. | Amante de las relecturas | {{count}} de tus lecturas fueron relecturas. Hay libros a los que siempre vale la pena volver. |
+| `steady` | Steady | You finished books in {{months}} different months. You read all year, at your own pace. | Constante | Terminaste libros en {{months}} meses distintos. Leíste todo el año, a tu ritmo. |
+| `curious` | Curious | You read what called to you, when it called. That's the best way to read. | Pura curiosidad | Leíste lo que te llamó, cuando te llamó. No hay mejor manera de leer. |
+
+Where the numbers come from: `marathon` `booksRead`; `loyal` `topAuthors[0]`; `listener` `minutesListened`; `rereader` `rereads`; `steady` the months with books in `months`. The rest need no number, so no new response field.
+
+**`explorer` threshold (the Phase 1 note):** a book usually has 2–3 genres, so "6 genres among the named books" is met by most readers with 3 books, and `explorer` would then come before `listener`, `rereader`, `steady` and `curious` for nearly everyone. *Approved:* 8+ different genres among at least 5 named books (changed in `YearInBooksCalculator` and its test, 2026-11-29).
