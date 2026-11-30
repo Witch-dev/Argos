@@ -224,8 +224,8 @@ Timeline (updated 2026-11-27): Phase 0 live by about **December 1** (heads-up ou
 - [x] Screenshot critique round of the cards; `reviewer`. *(Two rounds; ship.)*
 
 ### Verification
-- [ ] **The user checks every phase locally before it's pushed** (decided 2026-11-27): the opening date set in the future (heads-up card, "coming soon", the notification) and in the past (the slides and images); the heads-up email read in Mailpit in Spanish and English, with its off link clicked; seeded readers with 0, 2 and 30 books (some private).
-- [ ] `browser-check` with three seeded readers: 0 books, 2 books, 30 books with some private ones (no private title or cover anywhere, counts include them).
+- [x] **The user checks every phase locally before it's pushed** (decided 2026-11-27) (Phases 0–3 checked by 2026-11-30): the opening date set in the future (heads-up card, "coming soon", the notification) and in the past (the slides and images); the heads-up email read in Mailpit in Spanish and English, with its off link clicked; seeded readers with 0, 2 and 30 books (some private).
+- [x] `browser-check` with three seeded readers: 0 books, 2 books, 30 books with some private ones (no private title or cover anywhere, counts include them). Done in Phases 2 and 3 with 0, 2 and 15/18 books (2 private), see §6.
 - [ ] Share image on a real phone: Instagram Story and WhatsApp (iPhone Safari too, `specs/share-cards.md` §2.3.4).
 - [ ] Live site: the heads-up email arrives (Gmail and one other inbox, not in spam), the off link works, the notification arrives once; before Dec 9 a normal reader gets "coming soon", the admin sees the recap; on Dec 9 the card switches and "Send ready" works.
 - [ ] Changelog line, What's new entry (the user), social post.
