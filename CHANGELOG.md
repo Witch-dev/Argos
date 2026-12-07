@@ -6,6 +6,10 @@ One line per real change or fix across both repos (Apollon code and Argos planni
 
 **Older entries:** until 2026-10-07 entries were full paragraphs. Their full text is in `changelog/2026-09.md` and `changelog/2026-10.md`. Lines without a `→` pointer have their full text there.
 
+## December 2026
+
+- 2026-12-07 — Security workflow red: cross-spawn 7.1.2 (critical) and minimatch 11.0.11 (low), both dev-only via ESLint; the web image upgrades busybox and OpenSSL (Trivy HIGH) until the pinned nginx image has them → Apollon d648557
+
 ## November 2026
 
 - 2026-11-30 — "2026 in books" Phase 3: a share image for every slide plus the summary card, drawn in the browser on the four year colours (picker in the share sheet, starting on the slide's own); "ready" card on Books home with three covers, a sidebar item until January 31 and a stats page link; images keep clear of Instagram's covered strips → specs/year-in-books.md §6
