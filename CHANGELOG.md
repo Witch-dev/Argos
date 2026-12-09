@@ -8,6 +8,7 @@ One line per real change or fix across both repos (Apollon code and Argos planni
 
 ## December 2026
 
+- 2026-12-08 — "2026 in books": a finished print/ebook book with no page count now adds the reader's average length (300 pages under 3 books with a count) to the pages read, instead of nothing → specs/year-in-books.md §2.1.4d
 - 2026-12-07 — Security workflow red: cross-spawn 7.1.2 (critical) and minimatch 11.0.11 (low), both dev-only via ESLint; the web image upgrades busybox and OpenSSL (Trivy HIGH) until the pinned nginx image has them → Apollon d648557
 
 ## November 2026

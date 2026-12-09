@@ -23,6 +23,7 @@ A year recap shown as tap-through slides, with a share image on every slide, giv
 4a. **Pages from unfinished books count** (2026-11-27). Half of a 1000-page book you're still reading adds 500 pages. Books you're reading or stopped (DNF) add the pages you reached **in 2026**, and audiobooks add minutes. They never add to the **number of books**, which stays finished books only (§3.1, "Pages from unfinished books").
 4b. **The "ready" message goes by email too** (2026-11-27), with a button that opens the reader's recap page, as well as the notification.
 4c. **A temporary sidebar item** "2026 in books" from the opening date to January 31 (2026-11-27), for readers who skip Books home.
+4d. **Finished books with no page count add an estimate** (2026-12-08). Without one, a year where one book of twenty had a page count showed only that book's pages. Each finished print/ebook reading with no count adds the reader's average length (from their finished print/ebook books that have one, private ones included) when at least 3 have one, else 300 pages (`DefaultBookPages`). Audiobooks and unfinished books get no estimate. Only `pagesRead` changes: longest, shortest and the reader types still use real counts only.
 5. **Text from fixed rules, never AI** (FUTURE-IDEAS: Fable's AI summaries insulted readers in 2025).
 
 ### 2.2 Decided while writing the spec (change any before building)
@@ -56,7 +57,7 @@ Response (`YearInBooksDto`):
 
 | Field | Rows used | Meaning |
 |---|---|---|
-| `year`, `booksRead`, `pagesRead`, `minutesListened` | all | Totals. Pages from print/ebook, minutes from audio. `pagesRead` and `minutesListened` include the unfinished part below |
+| `year`, `booksRead`, `pagesRead`, `minutesListened` | all | Totals. Pages from print/ebook (a finished one with no page count adds an estimate, §2.1.4d), minutes from audio. `pagesRead` and `minutesListened` include the unfinished part below |
 | `pagesFromUnfinished`, `minutesFromUnfinished` | all | The share of the totals that came from books still being read or stopped, for the line "including 1,240 pages from books you're still reading" |
 | `previousYear` | all | `{ booksRead }` or null when the year before has no finished book. Compared on books only: pages from unfinished books can't be worked out for years before the progress history existed |
 | `goal` | — | `{ unit, target, done }` if the reader set a goal for the year, else null |
